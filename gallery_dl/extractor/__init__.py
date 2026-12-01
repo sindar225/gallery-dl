@@ -117,6 +117,7 @@ modules = [
     "koofr",
     "leakgallery",
     "lensdump",
+    "leakedmodels",
     "lexica",
     "lightroom",
     "listal",
