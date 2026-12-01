@@ -126,6 +126,7 @@ modules = [
     "lynxchan",
     "madokami",
     "mangadex",
+    "masterfap",
     "mangafire",
     "mangafox",
     "mangafreak",
