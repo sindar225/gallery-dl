@@ -34,6 +34,25 @@ class ThefapExtractor(Extractor):
             url = self.root + url
         return url
 
+    def _extract_media(self, page):
+        """Return the media section of a 'model' page
+
+        '<div id="showmore">' is only present when there is more than
+        one page of content, so it has to stay optional.
+        """
+        start = page.find('<div id="content"')
+        if start < 0:
+            raise self.exc.NotFoundError("content")
+        end = page.find('<div id="showmore"', start)
+        return page[start:] if end < 0 else page[start:end]
+
+    def _extract_post_media(self, page):
+        """Return the media sections of a 'post' page"""
+        start = page.find("</header>")
+        if start < 0:
+            raise self.exc.NotFoundError("content")
+        return page[start:]
+
 
 class ThefapPostExtractor(ThefapExtractor):
     """Extractor for individual thefap.net posts"""
@@ -65,10 +84,12 @@ class ThefapPostExtractor(ThefapExtractor):
         yield Message.Directory, "", data
 
         data["num"] = 0
-        page = text.extract(
-            page, "\n</div>", "\n<!---->", page.index("</header>"))[0]
-        for url in text.extract_iter(page, '<img src="', '"'):
+        page = self._extract_post_media(page)
+        for url in text.extract_iter(page, 'uk-align-center">', "</a>"):
+            url = text.extr(url, '<img src="', '"')
             if url := self._normalize_url(url):
+                if "/assets/" in url:
+                    continue
                 data["num"] += 1
                 yield Message.Url, url, text.nameext_from_url(url, data)
 
@@ -109,7 +130,7 @@ class ThefapModelExtractor(ThefapExtractor):
             "Sec-Fetch-Site"  : "same-origin",
         }
 
-        page = text.extr(page, '<div id="content"', '<div id="showmore"')
+        page = self._extract_media(page)
         imgs = text.extract_iter(page, 'data-src="', '"')
         pnum = 1
         data["num"] = 0
@@ -122,6 +143,7 @@ class ThefapModelExtractor(ThefapExtractor):
 
             pnum += 1
             page = self.request(base + str(pnum), headers=headers).text
-            if not page:
+            if not page.strip():
                 break
+            # additional pages use "src" instead of the lazy-loading "data-src"
             imgs = text.extract_iter(page, '<img src="', '"')
