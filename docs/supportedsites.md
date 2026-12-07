@@ -595,6 +595,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Most Liked Posts, Posts, Trending Medias, User Profiles</td>
     <td></td>
 </tr>
+<tr id="leakedmodels" title="leakedmodels">
+    <td>Leakedmodels</td>
+    <td>https://rs.leakedmodels.com/</td>
+    <td>Models</td>
+    <td></td>
+</tr>
 <tr id="lensdump" title="lensdump">
     <td>Lensdump</td>
     <td>https://lensdump.com/</td>
@@ -709,6 +715,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Albums, Channels</td>
     <td>Supported</td>
 </tr>
+<tr id="masterfap" title="masterfap">
+    <td>Masterfap</td>
+    <td>https://www.masterfap.net/</td>
+    <td>Photos, Profiles</td>
+    <td></td>
+</tr>
 <tr id="mixdrop" title="mixdrop">
     <td>MixDrop</td>
     <td>https://mixdrop.ag/</td>
@@ -767,6 +779,12 @@ Consider all listed sites to potentially be NSFW.
     <td>NSFWalbum.com</td>
     <td>https://nsfwalbum.com/</td>
     <td>Albums</td>
+    <td></td>
+</tr>
+<tr id="nudogram" title="nudogram">
+    <td>Nudogram</td>
+    <td>https://nudogram.com/</td>
+    <td>Models, Photos</td>
     <td></td>
 </tr>
 <tr id="nudostar" title="nudostar">
@@ -1163,6 +1181,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Twitter</td>
     <td>https://x.com/</td>
     <td>Avatars, Backgrounds, Bookmarks, Communities, Events, Followers, Followed Users, Hashtags, Highlights, Home Feed, individual Images, User Profile Information, Likes, Lists, List Members, Media Timelines, Notifications, Quotes, Search Results, Timelines, Tweets, User Profiles</td>
+    <td><a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a></td>
+</tr>
+<tr id="twpornstars" title="twpornstars">
+    <td>Twpornstars</td>
+    <td>https://www.twpornstars.com/</td>
+    <td>Posts, User Profiles</td>
     <td><a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a></td>
 </tr>
 <tr id="unsplash" title="unsplash">
