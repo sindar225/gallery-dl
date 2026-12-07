@@ -766,6 +766,7 @@ extractor.*.cookies
 Type
     * |Path|_
     * ``object`` (`name` → `value`)
+    * ``str`` (``name=value; ...`` cookie header)
     * ``list``
 Description
     Source to read additional cookies from. This can be
@@ -775,6 +776,15 @@ Description
       .. code:: json
 
         "~/.local/share/cookies-instagram-com.txt"
+
+    * A ``string`` with cookies in the format of a ``Cookie:`` header,
+      as copied from a browser's developer tools.
+      The cookies are applied to the domain of the extractor.
+      An optional leading ``Cookie:`` prefix is ignored.
+
+      .. code:: json
+
+        "cookie-name=value; sessionid=14313336321%3AsabDFvuASDnlpb%3A31"
 
     * An ``object`` specifying cookies as name-value pairs
 

@@ -100,6 +100,43 @@ class TestCookiedict(unittest.TestCase):
                 self.assertEqual(c.domain, extr.cookies_domain)
 
 
+class TestCookieheader(unittest.TestCase):
+
+    def tearDown(self):
+        config.clear()
+
+    def test_header(self):
+        config.set((), "cookies", "NAME1=VALUE1; NAME2=VALUE2")
+        cookies = _get_extractor("test").cookies
+
+        self.assertEqual(len(cookies), 2)
+        self.assertEqual(sorted(cookies.keys()), ["NAME1", "NAME2"])
+
+    def test_header_prefix(self):
+        header = "Cookie: " + "NAME1" + "=" + "VALUE1"
+        config.set((), "cookies", header)
+        cookies = _get_extractor("test").cookies
+
+        self.assertEqual(len(cookies), 1)
+        self.assertEqual(cookies.get("NAME1"), "VALUE1")
+
+    def test_header_values(self):
+        config.set((), "cookies", "TOKEN=abc==; FLAG=1; EMPTY=")
+        cookies = _get_extractor("test").cookies
+
+        self.assertEqual(cookies.get("TOKEN"), "abc==")
+        self.assertEqual(cookies.get("FLAG"), "1")
+        self.assertEqual(cookies.get("EMPTY"), "")
+
+    def test_header_domain(self):
+        config.set((), "cookies", "NAME1=VALUE1; NAME2=VALUE2")
+        extr = _get_extractor("nijie")
+
+        self.assertEqual(len(extr.cookies), 2)
+        for cookie in extr.cookies:
+            self.assertEqual(cookie.domain, extr.cookies_domain)
+
+
 class TestCookieLogin(unittest.TestCase):
 
     def tearDown(self):
