@@ -670,6 +670,9 @@ class Extractor():
 
         elif isinstance(cookies_source, str):
             path = util.expand_path(cookies_source)
+            if not os.path.isfile(path) and "=" in cookies_source:
+                self.cookies_load_header(cookies_source)
+                return
             try:
                 with open(path, encoding="utf-8") as fp:
                     cookies = util.cookiestxt_load(fp)
@@ -713,6 +716,26 @@ class Extractor():
                 "cookies: Expected 'dict', 'list', or 'str' value for "
                 "'cookies' option, got '%s' instead (%r)",
                 cookies_source.__class__.__name__, cookies_source)
+
+    def cookies_load_header(self, header):
+        """Add cookies from a raw 'Cookie:' header string"""
+        header = header.strip()
+        if header[:7].lower() == "cookie:":
+            header = header[7:]
+
+        domain = self.cookies_domain
+        if not domain and self.root:
+            domain = self.root.partition("//")[2].partition("/")[0]
+
+        count = 0
+        for pair in header.split(";"):
+            name, sep, value = pair.strip().partition("=")
+            if sep and name:
+                self.cookies.set(name, value, domain=domain)
+                count += 1
+
+        self.log.debug(
+            "cookies: Loading %d cookies from a header string", count)
 
     def cookies_store(self):
         """Store the session's cookies in a cookies.txt file"""
