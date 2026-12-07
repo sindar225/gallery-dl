@@ -590,6 +590,7 @@ AUTH_MAP = {
     "tsumino"        : "Supported",
     "tumblr"         : _OAUTH,
     "twitter"        : _COOKIES,
+    "twpornstars"    : _COOKIES,
     "vipergirls"     : "Supported",
     "wallhaven"      : _APIKEY_WH,
     "weasyl"         : _APIKEY_WY,
