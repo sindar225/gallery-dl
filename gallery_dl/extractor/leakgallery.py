@@ -14,9 +14,43 @@ BASE_PATTERN = r"(?:https?://)?(?:www\.)?leakgallery\.com"
 
 class LeakgalleryExtractor(Extractor):
     category = "leakgallery"
+    root = "https://leakgallery.com"
+    api_root = "https://api.leakgallery.com"
     directory_fmt = ("{category}", "{creator}")
     filename_fmt = "{id}_{filename}.{extension}"
     archive_fmt = "{creator}_{id}"
+
+    def _init(self):
+        self._app_token = None
+
+    def _token(self, url=None):
+        """Return the API's 'X-App-Token' from a page's server state
+
+        Every page ships the token in its '<script id="ng-state">' JSON;
+        the API answers '403 MISSING_APP_TOKEN' without it.
+        """
+        if self._app_token:
+            return self._app_token
+        page = self.request(url or f"{self.root}/").text
+        token = text.extr(page, '"APP_TOKEN":"', '"')
+        if not token or token.endswith("..."):
+            raise self.exc.AbortExtraction(
+                "No app token on the page - layout changed or request blocked")
+        self._app_token = token
+        return token
+
+    def _query(self, url, params=None):
+        token = {"X-App-Token": self._token()}
+        try:
+            return self.request_json(url, params=params, headers=token)
+        except self.exc.HttpError as exc:
+            if exc.status not in (401, 403):
+                raise
+            self.log.debug("app token refused (%s), minting a new one",
+                           exc.status)
+            self._app_token = None
+            return self.request_json(url, params=params,
+                                     headers={"X-App-Token": self._token()})
 
     def _yield_media_items(self, medias, creator=None):
         seen = set()
@@ -43,7 +77,7 @@ class LeakgalleryExtractor(Extractor):
     def _pagination(self, type, base, params=None, creator=None, pnum=1):
         while True:
             try:
-                data = self.request_json(base + str(pnum), params=params)
+                data = self._query(base + str(pnum), params)
 
                 if not data:
                     return
@@ -54,6 +88,20 @@ class LeakgalleryExtractor(Extractor):
 
                 yield from self._yield_media_items(data, creator)
                 pnum += 1
+            except self.exc.HttpError as exc:
+                if exc.status == 404:
+                    if pnum == 1:
+                        raise self.exc.NotFoundError(type) from exc
+                    return
+                message = f"{exc.status} {exc.response.reason} for " \
+                          f"'{exc.response.url}'"
+                if exc.status in (401, 403, 405) and pnum == 1:
+                    raise self.exc.AbortExtraction(
+                        message + " - the API refuses this client; export "
+                        "cookies from a browser or change your IP") from exc
+                self.log.error("Failed to retrieve %s page %s: %s",
+                               type, pnum, message)
+                return
             except Exception as exc:
                 self.log.error("Failed to retrieve %s page %s: %s",
                                type, pnum, exc)
@@ -73,8 +121,10 @@ class LeakgalleryUserExtractor(LeakgalleryExtractor):
 
     def items(self):
         creator, mtype, msort = self.groups
-        base = f"https://api.leakgallery.com/profile/{creator}/"
-        params = {"type": mtype or "All", "sort": msort or "MostRecent"}
+        self._token(f"{self.root}/{creator}")
+        base = f"{self.api_root}/profile/{creator}/"
+        params = {"type": mtype or "All", "sort": msort or "MostRecent",
+                  "tag": 0}
         return self._pagination(creator, base, params, creator)
 
 
@@ -86,7 +136,7 @@ class LeakgalleryTrendingExtractor(LeakgalleryExtractor):
 
     def items(self):
         period = self.groups[0] or "Last-Hour"
-        base = f"https://api.leakgallery.com/popular/media/{period}/"
+        base = f"{self.api_root}/popular/media/{period}/"
         return self._pagination("trending", base)
 
 
@@ -97,7 +147,7 @@ class LeakgalleryMostlikedExtractor(LeakgalleryExtractor):
     example = "https://leakgallery.com/most-liked"
 
     def items(self):
-        base = "https://api.leakgallery.com/most-liked/"
+        base = f"{self.api_root}/most-liked/"
         return self._pagination("most-liked", base)
 
 

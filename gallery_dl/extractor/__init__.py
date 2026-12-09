@@ -68,6 +68,7 @@ modules = [
     "fantia",
     "fapello",
     "fapachi",
+    "fapomania",
     "fikfap",
     "filester",
     "fitnakedgirls",
