@@ -337,6 +337,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Models, Videos, Trending Posts, Popular Videos, Top Models, Posts</td>
     <td></td>
 </tr>
+<tr id="fapomania" title="fapomania">
+    <td>Fapomania</td>
+    <td>https://fapomania.com/</td>
+    <td>Models, Photos</td>
+    <td></td>
+</tr>
 <tr id="fikfap" title="fikfap">
     <td>FikFap</td>
     <td>https://fikfap.com/</td>
