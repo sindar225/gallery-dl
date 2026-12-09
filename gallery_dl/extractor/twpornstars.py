@@ -13,6 +13,10 @@ BASE_PATTERN = r"(?:https?://)?(?:www\.|[a-z]{2}\.)?twpornstars\.com"
 
 SIZES = ("orig", "large", "medium", "small", "thumb")
 
+CHALLENGE_MSG = (
+    "Cloudflare challenge - add 'cookies' for twpornstars and set "
+    "'user-agent' to your browser's")
+
 
 class TwpornstarsExtractor(Extractor):
     """Base class for twpornstars extractors"""
@@ -35,13 +39,10 @@ class TwpornstarsExtractor(Extractor):
             page = self.request(url).text
         except self.exc.HttpError as exc:
             if exc.status == 403:
-                raise self.exc.AbortExtraction(
-                    "Cloudflare challenge - export cookies from a browser"
-                ) from exc
+                raise self.exc.AbortExtraction(CHALLENGE_MSG) from exc
             raise
         if "cf_chl_opt" in page:
-            raise self.exc.AbortExtraction(
-                "Cloudflare challenge - export cookies from a browser")
+            raise self.exc.AbortExtraction(CHALLENGE_MSG)
         return page
 
     @staticmethod
