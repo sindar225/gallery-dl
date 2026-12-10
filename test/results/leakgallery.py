@@ -5,7 +5,7 @@
 # published by the Free Software Foundation.
 
 from gallery_dl.extractor import leakgallery
-FILE_PATTERN = r"https://cdn.leakgallery.com/content(-videos|\d+)?/[\w.-]+\.\w+"
+FILE_PATTERN = r"https://cdn\.leakgallery\.com/[\w./-]+\.(mp4|webp|jpe?g|png)"
 
 
 __tests__ = (
@@ -13,6 +13,8 @@ __tests__ = (
     "#url"    : "https://leakgallery.com/sophieraiin/12240",
     "#class"  : leakgallery.LeakgalleryPostExtractor,
     "#results": "https://cdn.leakgallery.com/content-videos/watermark_745_sophieraiin_241.mp4",
+    "#auth"   : True,
+    "#comment": "post pages sit behind a DDoS-Guard challenge",
 
     "id"     : "12240",
     "creator": "sophieraiin",
@@ -21,7 +23,8 @@ __tests__ = (
 {
     "#url"    : "https://leakgallery.com/sophieraiin",
     "#class"  : leakgallery.LeakgalleryUserExtractor,
-    "#pattern": r"https://cdn.leakgallery.com/content3/(compressed_)?watermark_[0-9a-f]+_sophieraiin_\w+\.(jpg|png|mp4|mov)",
+    "#pattern": r"https://cdn\.leakgallery\.com/[\w./-]*sophieraiin"
+                r"[\w./-]*\.(mp4|webp|jpe?g|png|mov)",
     "#range"  : "1-100",
     "#count"  : 100,
 
@@ -42,6 +45,33 @@ __tests__ = (
     "#pattern": FILE_PATTERN,
     "#range"  : "1-100",
     "#count"  : 100,
+},
+
+{
+    "#url"    : "https://leakgallery.com/ru/littletastey",
+    "#class"  : leakgallery.LeakgalleryUserExtractor,
+    "#pattern": FILE_PATTERN,
+    "#count"  : 1160,
+
+    "creator": "littletastey",
+},
+
+{
+    "#url"    : "https://leakgallery.com/ru/littletastey/Videos",
+    "#class"  : leakgallery.LeakgalleryUserExtractor,
+    "#pattern": r"https://cdn\.leakgallery\.com/[\w./-]+\.mp4",
+    "#count"  : 60,
+
+    "creator": "littletastey",
+},
+
+{
+    "#url"    : "https://leakgallery.com/ru/littletastey/Photos",
+    "#class"  : leakgallery.LeakgalleryUserExtractor,
+    "#pattern": r"https://cdn\.leakgallery\.com/[\w./-]+\.(webp|jpe?g)",
+    "#count"  : 1100,
+
+    "creator": "littletastey",
 },
 
 )
