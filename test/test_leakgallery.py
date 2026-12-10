@@ -111,6 +111,60 @@ class TestLeakgalleryExtractor(unittest.TestCase):
         self.assertEqual(data, [MEDIA])
         self.assertEqual(counts["n"], 2)
 
+    def test_locale_patterns(self):
+        from gallery_dl import extractor as extractor_module
+
+        user = leakgallery.LeakgalleryUserExtractor
+        for url in ("https://leakgallery.com/littletastey",
+                    "https://leakgallery.com/littletastey/",
+                    "https://leakgallery.com/ru/littletastey",
+                    "https://leakgallery.com/en/littletastey",
+                    "https://leakgallery.com/zh/littletastey/Photos",
+                    "https://leakgallery.com/de/littletastey/Videos",
+                    "https://leakgallery.com/ru/littletastey"
+                    "/Videos/MostViewed"):
+            extr = extractor_module.find(url)
+            self.assertIs(extr.__class__, user, url)
+            self.assertEqual(extr.groups[0], "littletastey", url)
+
+    def test_locale_other_routes(self):
+        from gallery_dl import extractor as extractor_module
+
+        trending = leakgallery.LeakgalleryTrendingExtractor
+        mostliked = leakgallery.LeakgalleryMostlikedExtractor
+        post = leakgallery.LeakgalleryPostExtractor
+
+        url = "https://leakgallery.com/ru/trending-medias/Week"
+        extr = extractor_module.find(url)
+        self.assertIs(extr.__class__, trending, url)
+        self.assertEqual(extr.groups[0], "Week")
+
+        url = "https://leakgallery.com/de/most-liked"
+        self.assertIs(extractor_module.find(url).__class__, mostliked, url)
+
+        url = "https://leakgallery.com/ru/littletastey/21434944"
+        extr = extractor_module.find(url)
+        self.assertIs(extr.__class__, post, url)
+        self.assertEqual(extr.groups[0], "littletastey", url)
+        self.assertEqual(extr.groups[1], "21434944", url)
+
+    def test_reserved_segments(self):
+        from gallery_dl import extractor as extractor_module
+
+        for path in ("terms", "discover", "faq", "contact", "dmca", "2257",
+                     "discussions", "profile", "search-advanced",
+                     "user-posts"):
+            for url in (f"https://leakgallery.com/{path}",
+                        f"https://leakgallery.com/ru/{path}"):
+                self.assertIsNone(extractor_module.find(url), url)
+
+    def test_locale_home_is_not_a_creator(self):
+        from gallery_dl import extractor as extractor_module
+
+        for url in ("https://leakgallery.com/ru",
+                    "https://leakgallery.com/ru/"):
+            self.assertIsNone(extractor_module.find(url), url)
+
 
 if __name__ == "__main__":
     unittest.main()
