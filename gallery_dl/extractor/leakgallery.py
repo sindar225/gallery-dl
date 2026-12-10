@@ -11,6 +11,27 @@ from .. import text
 
 BASE_PATTERN = r"(?:https?://)?(?:www\.)?leakgallery\.com"
 
+LOCALES = (
+    "en", "fr", "es", "de", "it", "ru", "zh",
+    "ja", "pt", "nl", "hi", "th",
+)
+LANG_PATTERN = r"(?:(?:" + "|".join(LOCALES) + r")/)?"
+RESERVED = (
+    "2257", "about-leakgallery", "add-media", "affiliate", "comments",
+    "contact", "creator-program", "creator-terms", "daily-search-ranking",
+    "discover", "discussions", "dmca", "earn", "edit-profile", "faq", "feed",
+    "forgot-password", "giveaway", "legal-notice", "licensing", "login",
+    "manager", "most-liked", "most-searched", "new-models", "notifications",
+    "partner-stats", "preferences", "premium", "privacy-policy", "profile",
+    "random", "register", "reset-password", "search", "search-advanced",
+    "subscriptions", "tag", "tags", "terms", "tiktok",
+    "top-subscribed-models",
+    "trending-medias", "trending-profiles", "trust-and-safety",
+    "upload-rules", "user-posts", "verify-age", "verify-email", "welcome",
+    "welcome-to-leakgallery", "what-is-leakgallery",
+) + LOCALES
+NOT_CREATOR = r"(?!(?:" + "|".join(RESERVED) + r")(?:/|$))"
+
 
 class LeakgalleryExtractor(Extractor):
     category = "leakgallery"
@@ -112,8 +133,8 @@ class LeakgalleryUserExtractor(LeakgalleryExtractor):
     """Extractor for profile posts on leakgallery.com"""
     subcategory = "user"
     pattern = (
-        BASE_PATTERN +
-        r"/(?!trending-medias|most-liked|random/medias)([^/?#]+)"
+        BASE_PATTERN + "/" + LANG_PATTERN + NOT_CREATOR +
+        r"([^/?#]+)"
         r"(?:/(Photos|Videos|All))?"
         r"(?:/(MostRecent|MostViewed|MostLiked))?/?$"
     )
@@ -131,7 +152,8 @@ class LeakgalleryUserExtractor(LeakgalleryExtractor):
 class LeakgalleryTrendingExtractor(LeakgalleryExtractor):
     """Extractor for trending posts on leakgallery.com"""
     subcategory = "trending"
-    pattern = BASE_PATTERN + r"/trending-medias(?:/([\w-]+))?"
+    pattern = BASE_PATTERN + "/" + LANG_PATTERN + \
+        r"trending-medias(?:/([\w-]+))?"
     example = "https://leakgallery.com/trending-medias/Week"
 
     def items(self):
@@ -143,7 +165,7 @@ class LeakgalleryTrendingExtractor(LeakgalleryExtractor):
 class LeakgalleryMostlikedExtractor(LeakgalleryExtractor):
     """Extractor for most liked posts on leakgallery.com"""
     subcategory = "mostliked"
-    pattern = BASE_PATTERN + r"/most-liked"
+    pattern = BASE_PATTERN + "/" + LANG_PATTERN + r"most-liked"
     example = "https://leakgallery.com/most-liked"
 
     def items(self):
@@ -154,7 +176,8 @@ class LeakgalleryMostlikedExtractor(LeakgalleryExtractor):
 class LeakgalleryPostExtractor(LeakgalleryExtractor):
     """Extractor for individual posts on leakgallery.com"""
     subcategory = "post"
-    pattern = BASE_PATTERN + r"/([^/?#]+)/(\d+)"
+    pattern = BASE_PATTERN + "/" + LANG_PATTERN + NOT_CREATOR + \
+        r"([^/?#]+)/(\d+)"
     example = "https://leakgallery.com/CREATOR/12345"
 
     def items(self):
