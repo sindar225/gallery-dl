@@ -66,6 +66,7 @@ modules = [
     "fanbox",
     "fansly",
     "fantia",
+    "fapellas",
     "fapello",
     "fapachi",
     "fapomania",
