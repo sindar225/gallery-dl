@@ -331,6 +331,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Posts, User Profiles</td>
     <td></td>
 </tr>
+<tr id="fapellas" title="fapellas">
+    <td>Fapellas</td>
+    <td>https://fapellas.com/</td>
+    <td>Models, Posts</td>
+    <td></td>
+</tr>
 <tr id="fapello" title="fapello">
     <td>Fapello</td>
     <td>https://fapello.com/</td>
