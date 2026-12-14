@@ -1141,6 +1141,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Models, Posts</td>
     <td></td>
 </tr>
+<tr id="thefappeningblog" title="thefappeningblog">
+    <td>Thefappeningblog</td>
+    <td>https://thefappeningblog.com/</td>
+    <td>Galleries, Posts</td>
+    <td></td>
+</tr>
 <tr id="tiktok" title="tiktok">
     <td>TikTok</td>
     <td>https://www.tiktok.com/</td>
