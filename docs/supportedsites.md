@@ -133,6 +133,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Audios, Collections, Search Results, User Profiles</td>
     <td></td>
 </tr>
+<tr id="aznudefeet" title="aznudefeet">
+    <td>Aznudefeet</td>
+    <td>https://www.aznudefeet.com/</td>
+    <td>Celebs</td>
+    <td></td>
+</tr>
 <tr id="bbc" title="bbc">
     <td>BBC</td>
     <td>https://bbc.co.uk/</td>
