@@ -560,6 +560,7 @@ AUTH_MAP = {
     "inkbunny"       : "Supported",
     "instagram"      : _COOKIES,
     "iwara"          : "Supported",
+    "ladys"          : _COOKIES,
     "kemono"         : "Supported",
     "madokami"       : "Required",
     "mangadex"       : "Supported",

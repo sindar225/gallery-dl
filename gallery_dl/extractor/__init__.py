@@ -120,6 +120,7 @@ modules = [
     "khinsider",
     "komikcast",
     "koofr",
+    "ladys",
     "leakgallery",
     "lensdump",
     "leakedmodels",
