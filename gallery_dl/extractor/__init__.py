@@ -39,6 +39,7 @@ modules = [
     "bilibili",
     "blogger",
     "bluesky",
+    "boombo",
     "boosty",
     "booth",
     "bunkr",
