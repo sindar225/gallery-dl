@@ -301,6 +301,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Favorites, Galleries, Posts, Search Results, Tag Searches, Watches</td>
     <td>Supported</td>
 </tr>
+<tr id="elitebabes" title="elitebabes">
+    <td>Elitebabes</td>
+    <td>https://www.elitebabes.com/</td>
+    <td>Galleries</td>
+    <td></td>
+</tr>
 <tr id="eporner" title="eporner">
     <td>EPORNER</td>
     <td>https://www.eporner.com/</td>
