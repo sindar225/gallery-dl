@@ -619,6 +619,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Shared Links</td>
     <td></td>
 </tr>
+<tr id="ladys" title="ladys">
+    <td>Ladys</td>
+    <td>https://ladys.one/</td>
+    <td>Models, Posts</td>
+    <td><a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a></td>
+</tr>
 <tr id="leakgallery" title="leakgallery">
     <td>Leak Gallery</td>
     <td>https://leakgallery.com</td>
