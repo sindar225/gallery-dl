@@ -220,6 +220,7 @@ modules = [
     "thefappeningblog",
     "thehentaiworld",
     "tiktok",
+    "titis",
     "tmohentai",
     "toyhouse",
     "tumblr",

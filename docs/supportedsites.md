@@ -1165,6 +1165,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Avatars, Followed Users (Stories Only), Likes, Posts, User Posts, Reposts, Saved Posts, Stories, User Profiles, VM Posts</td>
     <td><a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a></td>
 </tr>
+<tr id="titis" title="titis">
+    <td>Titis</td>
+    <td>https://titis.org/</td>
+    <td>Posts</td>
+    <td></td>
+</tr>
 <tr id="tmohentai" title="tmohentai">
     <td>TMOHentai</td>
     <td>https://tmohentai.com/</td>
