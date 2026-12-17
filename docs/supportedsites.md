@@ -133,6 +133,12 @@ Consider all listed sites to potentially be NSFW.
     <td>Audios, Collections, Search Results, User Profiles</td>
     <td></td>
 </tr>
+<tr id="aznude" title="aznude">
+    <td>Aznude</td>
+    <td>https://www.aznude.com/</td>
+    <td>Celebs, Stories</td>
+    <td></td>
+</tr>
 <tr id="aznudefeet" title="aznudefeet">
     <td>Aznudefeet</td>
     <td>https://www.aznudefeet.com/</td>

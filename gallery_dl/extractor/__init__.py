@@ -32,6 +32,7 @@ modules = [
     "artstation",
     "aryion",
     "audiochan",
+    "aznude",
     "aznudefeet",
     "bbc",
     "behance",
