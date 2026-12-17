@@ -904,7 +904,7 @@ Consider all listed sites to potentially be NSFW.
 <tr id="pixai" title="pixai">
     <td>Pixai</td>
     <td>https://pixai.art/</td>
-    <td>Models</td>
+    <td>Artworks, Models, User Profiles</td>
     <td></td>
 </tr>
 <tr id="pixeldrain" title="pixeldrain">

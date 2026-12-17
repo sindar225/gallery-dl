@@ -68,6 +68,21 @@ class FakePixaiModelExtractor(pixai.PixaiModelExtractor):
         }}
 
 
+class FakePixaiUserExtractor(pixai.PixaiUserExtractor):
+    def __init__(self):
+        pass
+
+    def _gql(self, query, variables):
+        if query == pixai.QUERY_USER:
+            return {"user": {"id": "1925062240516973640",
+                             "username": "user-1925062240516973640",
+                             "displayName": "Marvelous Iggy"}}
+        return {"artworks": {
+            "pageInfo": {"hasNextPage": False, "endCursor": None},
+            "edges": [{"node": ARTWORK_1}],
+        }}
+
+
 class TestPixaiExtractor(TestCase):
 
     def test_media(self):
@@ -105,6 +120,23 @@ class TestPixaiExtractor(TestCase):
         self.assertEqual(urls[0][2]["extension"], "png")
         self.assertEqual(urls[2][2]["artwork_title"], "second")
 
+    def test_user_items(self):
+        extr = FakePixaiUserExtractor()
+        extr.groups = ("1925062240516973640", None)
+        extr.parse_datetime_iso = lambda s: s
+        msgs = list(extr.items())
+
+        self.assertEqual(msgs[0][0], Message.Directory)
+        self.assertEqual(msgs[0][2]["user_id"], "1925062240516973640")
+        self.assertEqual(msgs[0][2]["username"], "Marvelous Iggy")
+
+        urls = [m for m in msgs if m[0] == Message.Url]
+        self.assertEqual(len(urls), 1)
+        self.assertEqual(
+            urls[0][1], "https://images-ng.pixai.art/gi/orig/aaaa")
+        self.assertEqual(urls[0][2]["artwork_id"], "2007833597846415344")
+        self.assertEqual(urls[0][2]["user_id"], "1925062240516973640")
+
     def test_patterns(self):
         tests = [
             (MODEL_URL, pixai.PixaiModelExtractor),
@@ -112,7 +144,14 @@ class TestPixaiExtractor(TestCase):
              pixai.PixaiModelExtractor),
             ("https://pixai.art/model/1965012474638663205/12345",
              pixai.PixaiModelExtractor),
-            ("https://pixai.art/artwork/123", None),
+            ("https://pixai.art/artwork/123",
+             pixai.PixaiArtworkExtractor),
+            ("https://pixai.art/@user-1925062240516973640",
+             pixai.PixaiUserExtractor),
+            ("https://pixai.art/@user-1925062240516973640/artworks",
+             pixai.PixaiUserExtractor),
+            ("https://pixai.art/user/1925062240516973640",
+             pixai.PixaiUserExtractor),
             ("https://pixai.art/", None),
         ]
         for url, cls in tests:

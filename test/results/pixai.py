@@ -19,4 +19,24 @@ __tests__ = (
     "title"    : "Diana (Pragmata)",
 },
 
+{
+    "#url"     : "https://pixai.art/@user-1925062240516973640",
+    "#category": ("", "pixai", "user"),
+    "#class"   : pixai.PixaiUserExtractor,
+    "#pattern" : r"https://images-ng\.pixai\.art/[a-z]+/orig/[^/]+$",
+    "#count"   : 301,
+
+    "user_id"  : "1925062240516973640",
+    "username" : "Marvelous Iggy",
+},
+{
+    "#url"     : "https://pixai.art/artwork/1925162974649305010",
+    "#category": ("", "pixai", "artwork"),
+    "#class"   : pixai.PixaiArtworkExtractor,
+    "#pattern" : r"https://images-ng\.pixai\.art/[a-z]+/orig/[^/]+$",
+    "#count"   : 1,
+
+    "artwork_id": "1925162974649305010",
+    "user_id"   : "1925062240516973640",
+},
 )
