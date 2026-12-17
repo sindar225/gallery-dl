@@ -176,6 +176,7 @@ modules = [
     "pillowfort",
     "pinterest",
     "pixeldrain",
+    "pixai",
     "pixiv",
     "pixnet",
     "plurk",
