@@ -7,7 +7,7 @@
 """Extractors for https://pixai.art/"""
 
 from .common import Extractor, Message
-from .. import text, util
+from .. import util
 
 BASE_PATTERN = r"(?:https?://)?(?:www\.)?pixai\.art"
 
@@ -63,10 +63,19 @@ class PixaiExtractor(Extractor):
         return util.json_loads(data)["data"]
 
     @staticmethod
-    def _media_url(media):
-        """Return the best available URL of a media object"""
+    def _media(media):
+        """Return the best available URL and a file extension"""
         urls = {u["variant"]: u["url"] for u in media.get("urls") or ()}
-        return urls.get("PUBLIC") or urls.get("THUMBNAIL")
+        url = urls.get("PUBLIC") or urls.get("THUMBNAIL")
+        if not url:
+            return None, ""
+        if "/gi/" in url:
+            ext = "webp"
+        elif "/images/" in url:
+            ext = "png"
+        else:
+            ext = ""
+        return url, ext
 
     def _artworks(self, model_id):
         """Iterate over every artwork referencing `model_id`"""
@@ -99,24 +108,25 @@ class PixaiModelExtractor(PixaiExtractor):
         }
         yield Message.Directory, "", data
 
-        media = model.get("media")
-        if url := self._media_url(media or {}):
+        media = model.get("media") or {}
+        url, ext = self._media(media)
+        if url:
             data["artwork_id"] = media.get("id")
-            data["media_id"] = media["id"]
-            msg = text.nameext_from_url(url, data.copy())
-            yield Message.Url, url, msg
+            data["media_id"] = media.get("id")
+            data["extension"] = ext
+            yield Message.Url, url, data.copy()
 
         for artwork in self._artworks(model_id):
             media = artwork.get("media")
             if not media:
                 continue
-            url = self._media_url(media)
+            url, ext = self._media(media)
             if not url:
                 continue
             data["artwork_id"] = artwork["id"]
             data["artwork_title"] = artwork.get("title") or ""
             data["media_id"] = media["id"]
+            data["extension"] = ext
             data["artwork_date"] = self.parse_datetime_iso(
                 artwork["createdAt"])
-            msg = text.nameext_from_url(url, data.copy())
-            yield Message.Url, url, msg
+            yield Message.Url, url, data.copy()

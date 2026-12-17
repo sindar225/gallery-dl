@@ -70,12 +70,15 @@ class FakePixaiModelExtractor(pixai.PixaiModelExtractor):
 
 class TestPixaiExtractor(TestCase):
 
-    def test_media_url(self):
+    def test_media(self):
         m = media("1", "u")
-        self.assertEqual(pixai.PixaiExtractor._media_url(m),
-                         "https://images-ng.pixai.art/gi/orig/u")
-        m["urls"] = []
-        self.assertIsNone(pixai.PixaiExtractor._media_url(m))
+        self.assertEqual(pixai.PixaiExtractor._media(m),
+                         ("https://images-ng.pixai.art/gi/orig/u", "webp"))
+        m = media("1", "u", prefix="images")
+        self.assertEqual(pixai.PixaiExtractor._media(m),
+                         ("https://images-ng.pixai.art/images/orig/u", "png"))
+        self.assertEqual(pixai.PixaiExtractor._media({"urls": []}),
+                         (None, ""))
 
     def test_model_items(self):
         extr = FakePixaiModelExtractor()
@@ -98,7 +101,8 @@ class TestPixaiExtractor(TestCase):
             urls[2][1], "https://images-ng.pixai.art/gi/orig/bbbb")
         self.assertEqual(urls[1][2]["artwork_id"], "2007833597846415344")
         self.assertEqual(urls[1][2]["media_id"], "717478080433911222")
-        self.assertEqual(urls[1][2]["extension"], "")
+        self.assertEqual(urls[1][2]["extension"], "webp")
+        self.assertEqual(urls[0][2]["extension"], "png")
         self.assertEqual(urls[2][2]["artwork_title"], "second")
 
     def test_patterns(self):
