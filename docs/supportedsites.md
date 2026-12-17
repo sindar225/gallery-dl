@@ -901,6 +901,12 @@ Consider all listed sites to potentially be NSFW.
     <td>All Pins, Created Pins, Pins, pin.it Links, related Pins, Search Results, Sections, User Profiles</td>
     <td><a href="https://github.com/mikf/gallery-dl#cookies">Cookies</a></td>
 </tr>
+<tr id="pixai" title="pixai">
+    <td>Pixai</td>
+    <td>https://pixai.art/</td>
+    <td>Models</td>
+    <td></td>
+</tr>
 <tr id="pixeldrain" title="pixeldrain">
     <td>pixeldrain</td>
     <td>https://pixeldrain.com/</td>
