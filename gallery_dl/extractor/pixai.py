@@ -51,8 +51,14 @@ fragment ARTWORK on Artwork {
 """
 
 QUERY_USER = """\
-query($id: ID!) {
+query($id: ID) {
   user(id: $id) { id username displayName }
+}
+"""
+
+QUERY_USER_BY_NAME = """\
+query($username: String!) {
+  user(username: $username) { id username displayName }
 }
 """
 
@@ -171,14 +177,21 @@ class PixaiUserExtractor(PixaiExtractor):
     subcategory = "user"
     directory_fmt = ("{category}", "users", "{user_id}")
     pattern = (BASE_PATTERN +
-               r"/(?:@(?:(?:user-)?(\d+))|user/(\d+))"
+               r"(?:/@(?:user-(\d+)|([\w-]+))"
+               r"|/user/(\d+))"
                r"(?:/(?:artworks|images|animation))?/?(?:$|[?#])")
     example = "https://pixai.art/@user-1925062240516973640"
 
     def items(self):
-        user_id = self.groups[0] or self.groups[1]
+        user_id, name, uid2 = self.groups
+        user_id = user_id or uid2
 
-        user = self._gql(QUERY_USER, {"id": user_id})["user"]
+        if user_id:
+            user = self._gql(QUERY_USER, {"id": user_id})["user"]
+        else:
+            user = self._gql(QUERY_USER_BY_NAME, {"username": name})["user"]
+            user_id = user["id"]
+
         data = {
             "user_id"     : user_id,
             "username"    : user.get("displayName") or "",

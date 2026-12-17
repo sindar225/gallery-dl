@@ -39,4 +39,14 @@ __tests__ = (
     "artwork_id": "1925162974649305010",
     "user_id"   : "1925062240516973640",
 },
+{
+    "#url"     : "https://pixai.art/@weirdwomenlover",
+    "#category": ("", "pixai", "user"),
+    "#class"   : pixai.PixaiUserExtractor,
+    "#pattern" : r"https://images-ng\.pixai\.art/[a-z]+/orig/[^/]+$",
+    "#count"   : 733,
+
+    "user_id"  : "1919417215276513199",
+    "username" : "Fuck",
+},
 )
