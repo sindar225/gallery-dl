@@ -77,6 +77,10 @@ class FakePixaiUserExtractor(pixai.PixaiUserExtractor):
             return {"user": {"id": "1925062240516973640",
                              "username": "user-1925062240516973640",
                              "displayName": "Marvelous Iggy"}}
+        if query == pixai.QUERY_USER_BY_NAME:
+            return {"user": {"id": "1925062240516973640",
+                             "username": "user-1925062240516973640",
+                             "displayName": "Marvelous Iggy"}}
         return {"artworks": {
             "pageInfo": {"hasNextPage": False, "endCursor": None},
             "edges": [{"node": ARTWORK_1}],
@@ -122,7 +126,7 @@ class TestPixaiExtractor(TestCase):
 
     def test_user_items(self):
         extr = FakePixaiUserExtractor()
-        extr.groups = ("1925062240516973640", None)
+        extr.groups = ("1925062240516973640", None, None)
         extr.parse_datetime_iso = lambda s: s
         msgs = list(extr.items())
 
@@ -136,6 +140,16 @@ class TestPixaiExtractor(TestCase):
             urls[0][1], "https://images-ng.pixai.art/gi/orig/aaaa")
         self.assertEqual(urls[0][2]["artwork_id"], "2007833597846415344")
         self.assertEqual(urls[0][2]["user_id"], "1925062240516973640")
+
+    def test_user_items_by_name(self):
+        extr = FakePixaiUserExtractor()
+        extr.groups = (None, "weirdwomenlover", None)
+        extr.parse_datetime_iso = lambda s: s
+        msgs = list(extr.items())
+
+        self.assertEqual(msgs[0][0], Message.Directory)
+        self.assertEqual(msgs[0][2]["user_id"], "1925062240516973640")
+        self.assertEqual(len([m for m in msgs if m[0] == Message.Url]), 1)
 
     def test_patterns(self):
         tests = [
@@ -151,6 +165,10 @@ class TestPixaiExtractor(TestCase):
             ("https://pixai.art/@user-1925062240516973640/artworks",
              pixai.PixaiUserExtractor),
             ("https://pixai.art/user/1925062240516973640",
+             pixai.PixaiUserExtractor),
+            ("https://pixai.art/@weirdwomenlover",
+             pixai.PixaiUserExtractor),
+            ("https://pixai.art/@weirdwomenlover/artworks",
              pixai.PixaiUserExtractor),
             ("https://pixai.art/", None),
         ]
