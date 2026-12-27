@@ -94,24 +94,35 @@ class TestThefappeningblogExtractor(unittest.TestCase):
         extr = thefappeningblog.ThefappeningblogGalleryExtractor.from_url(
             "https://thefappeningblog.com/gallery/nancey-miriama-kunkelova/")
 
+        seen_urls = []
+
         def html(url):
+            seen_urls.append(url)
             last = url.rstrip("/").rpartition("/")[2]
-            pnum = text.parse_int(last, 1) if last.isdigit() else 1
-            if pnum > 30:
+            pnum = (text.parse_int(last.partition("-")[2], 1)
+                    if last.startswith("page-") else 1)
+            if pnum > 3:
                 raise extr.exc.NotFoundError("gallery", url)
-            if pnum == 30:
-                return PAGE
             thumb = THUMB.replace("0030", "%04d" % pnum)
             return '<img src="%s">' % thumb
 
         extr._html = html
         msgs = [msg for msg in extr.items() if msg[0] == Message.Url]
-        self.assertEqual(len(msgs), 30)
+        self.assertEqual(len(msgs), 3)
+        self.assertEqual(seen_urls, [
+            "https://thefappeningblog.com/gallery/nancey-miriama-kunkelova/",
+            "https://thefappeningblog.com/gallery/nancey-miriama-kunkelova"
+            "/page-2/",
+            "https://thefappeningblog.com/gallery/nancey-miriama-kunkelova"
+            "/page-3/",
+            "https://thefappeningblog.com/gallery/nancey-miriama-kunkelova"
+            "/page-4/",
+        ])
         self.assertEqual(msgs[0][1], FULL.replace("0030", "0001"))
         self.assertEqual(msgs[0][2]["model"], "nancey-miriama-kunkelova")
         self.assertEqual(msgs[0][2]["id"], 1)
         self.assertEqual(msgs[0][2]["extension"], "jpg")
-        self.assertEqual(msgs[-1][2]["num"], 30)
+        self.assertEqual(msgs[-1][2]["num"], 3)
 
     def test_post_items(self):
         extr = thefappeningblog.ThefappeningblogPostExtractor.from_url(
@@ -146,6 +157,12 @@ class TestThefappeningblogExtractor(unittest.TestCase):
             "https://thefappeningblog.com/gallery/nancey-miriama-kunkelova/5/")
         self.assertIs(extr.__class__, gallery)
         self.assertEqual(extr.groups[1], "5")
+
+        extr = extractor.find(
+            "https://thefappeningblog.com/gallery/nancey-miriama-kunkelova"
+            "/page-2/")
+        self.assertIs(extr.__class__, gallery)
+        self.assertEqual(extr.groups[1], "2")
 
         for url in ("https://thefappeningblog.com/",
                     "https://thefappeningblog.com/forum/",
