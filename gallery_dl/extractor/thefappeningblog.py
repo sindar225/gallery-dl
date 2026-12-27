@@ -77,7 +77,7 @@ class ThefappeningblogGalleryExtractor(ThefappeningblogExtractor):
     subcategory = "gallery"
     pattern = util.re_compile(
         BASE_PATTERN + r"/gallery/(?!(?:" + "|".join(STATIC_PAGES) +
-        r")(?:/|$))([^/?#]+)(?:/(\d+))?/?$")
+        r")(?:/|$))([^/?#]+)(?:/(?:page-)?(\d+))?/?$")
     example = "https://thefappeningblog.com/gallery/MODEL/"
 
     def items(self):
@@ -89,9 +89,10 @@ class ThefappeningblogGalleryExtractor(ThefappeningblogExtractor):
 
         seen = set()
         while True:
-            url = f"{self.root}/gallery/{model}/"
-            if pnum > 1:
-                url += f"{pnum}/"
+            if pnum == 1:
+                url = f"{self.root}/gallery/{model}/"
+            else:
+                url = f"{self.root}/gallery/{model}/page-{pnum}/"
             try:
                 page = self._html(url)
             except self.exc.NotFoundError:
